@@ -15,10 +15,10 @@ venv/
 data/
 runs/
 smoke_run/
+*.zip
 
 # OS/editor
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
-

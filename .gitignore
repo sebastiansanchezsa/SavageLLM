@@ -1,0 +1,24 @@
+# Python cache/build
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Environments
+.venv/
+venv/
+
+# Data and runs
+data/
+runs/
+smoke_run/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

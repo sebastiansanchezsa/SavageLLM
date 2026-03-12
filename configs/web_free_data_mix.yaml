@@ -1,0 +1,147 @@
+seed: 1337
+out_dir: data/web_free_mix
+vocab_size: 32000
+min_frequency: 2
+val_ratio: 0.01
+
+defaults:
+  min_chars: 80
+  max_chars: 12000
+  target_tokens: 2000000
+  tokenizer_examples: 12000
+  shuffle_buffer: 20000
+
+sources:
+  - name: fineweb_edu
+    kind: hf
+    dataset: HuggingFaceFW/fineweb-edu
+    config: sample-10BT
+    split: train
+    text_field: text
+    streaming: true
+    target_tokens: 7000000
+    tokenizer_examples: 30000
+    max_examples: 120000
+
+  - name: wikipedia_en
+    kind: hf
+    dataset: wikimedia/wikipedia
+    config: 20231101.en
+    split: train
+    text_field: text
+    streaming: true
+    target_tokens: 2500000
+    tokenizer_examples: 12000
+    max_examples: 45000
+
+  - name: pubmed_articles
+    kind: hf
+    dataset: ccdv/pubmed-summarization
+    split: train
+    text_field:
+      - article
+      - abstract
+    streaming: true
+    target_tokens: 1500000
+    tokenizer_examples: 6000
+    max_examples: 30000
+
+  - name: arxiv_abstracts
+    kind: hf
+    dataset: maartengr/arxiv_nlp
+    split: train
+    text_field:
+      - Titles
+      - Abstracts
+    streaming: true
+    target_tokens: 1000000
+    tokenizer_examples: 5000
+    max_examples: 30000
+
+  - name: codeparrot_clean_permissive
+    kind: hf
+    dataset: codeparrot/codeparrot-clean
+    split: train
+    text_field: content
+    streaming: true
+    target_tokens: 3000000
+    tokenizer_examples: 16000
+    max_examples: 90000
+    min_chars: 60
+    max_chars: 10000
+    filters:
+      license:
+        - mit
+        - apache-2.0
+        - bsd-3-clause
+        - bsd-2-clause
+        - isc
+        - unlicense
+        - cc0-1.0
+        - mpl-2.0
+
+  - name: code_programming_solutions
+    kind: hf
+    dataset: code-rag-bench/programming-solutions
+    split: train
+    text_field: text
+    target_tokens: 800000
+    tokenizer_examples: 6000
+    max_examples: 60000
+    min_chars: 40
+
+  - name: mbpp_code
+    kind: hf
+    dataset: google-research-datasets/mbpp
+    split: train
+    text_field:
+      - text
+      - code
+      - test_setup_code
+    target_tokens: 300000
+    tokenizer_examples: 900
+    min_chars: 40
+    max_chars: 6000
+
+  - name: humaneval_code
+    kind: hf
+    dataset: openai/openai_humaneval
+    split: test
+    text_field:
+      - prompt
+      - canonical_solution
+      - test
+    target_tokens: 200000
+    tokenizer_examples: 160
+    min_chars: 40
+    max_chars: 6000
+
+  - name: local_multiformat_files
+    kind: local_files
+    required: false
+    path: data/raw_files
+    patterns:
+      - "**/*.txt"
+      - "**/*.md"
+      - "**/*.rst"
+      - "**/*.py"
+      - "**/*.ipynb"
+      - "**/*.json"
+      - "**/*.csv"
+      - "**/*.tex"
+      - "**/*.html"
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.java"
+      - "**/*.cpp"
+      - "**/*.go"
+      - "**/*.rs"
+      - "**/*.sql"
+      - "**/*.sh"
+      - "**/*.yaml"
+      - "**/*.yml"
+    max_files: 20000
+    target_tokens: 2000000
+    tokenizer_examples: 8000
+    min_chars: 40
+    max_chars: 12000
